@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shadow Checkers</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Game Area -->
+    <div class="game-area">
+      <h1 class="title">🎮 Shadow Checkers</h1>
+
+      <div class="board-container">
+        <div class="player-info player-1">
+          <div class="player-label">Player 1</div>
+          <div id="player1-name" class="player-name">Waiting...</div>
+          <div id="player1-status" class="player-status">Not seated</div>
+        </div>
+
+        <div id="board" class="board"></div>
+
+        <div class="player-info player-2">
+          <div class="player-label">Player 2</div>
+          <div id="player2-name" class="player-name">Waiting...</div>
+          <div id="player2-status" class="player-status">Not seated</div>
+        </div>
+      </div>
+
+      <div class="game-controls">
+        <button id="join-p1-btn" class="btn btn-primary">Sit as Player 1</button>
+        <button id="join-p2-btn" class="btn btn-primary">Sit as Player 2</button>
+        <button id="leave-btn" class="btn btn-danger" style="display:none;">Leave Game</button>
+      </div>
+
+      <div id="inactivity-timer" class="inactivity-timer" style="display:none;">
+        ⏱️ Inactivity: <span id="inactivity-time">0</span>/120s
+      </div>
+
+      <div class="status-message" id="status-message"></div>
+    </div>
+
+    <!-- Chat Area -->
+    <div class="chat-area">
+      <div class="chat-header">
+        <h2>💬 Chat Room</h2>
+        <div class="player-count" id="player-count">0 online</div>
+      </div>
+
+      <div id="players-list" class="players-list"></div>
+
+      <div id="chat-messages" class="chat-messages"></div>
+
+      <div class="chat-input-area">
+        <input
+          type="text"
+          id="chat-input"
+          class="chat-input"
+          placeholder="Type your message..."
+          autocomplete="off"
+        >
+        <button id="send-btn" class="btn btn-send">Send</button>
+      </div>
+
+      <div class="name-editor">
+        <input
+          type="text"
+          id="name-input"
+          class="name-input"
+          placeholder="Your name"
+          autocomplete="off"
+          maxlength="30"
+        >
+        <span class="name-hint">Your ID: <span id="player-id">---</span></span>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.socket.io/4.6.0/socket.io.min.js"></script>
+  <script src="game.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
